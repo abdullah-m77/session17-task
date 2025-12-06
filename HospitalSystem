@@ -1,0 +1,233 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+class HospitalSystem
+{
+private:
+    struct Patient
+    {
+        int id;
+        string name;
+        int age;
+        string gender;
+        string illness;
+        string doctor;
+    };
+    vector<Patient>patients;
+public:
+    HospitalSystem()
+    {
+        patients.push_back({1,"Abdullah",20,"male","Flu", "No Doctor"});
+        patients.push_back({2,"Aya",30,"female","Headache", "No Doctor"});
+        patients.push_back({3,"Amin",50,"male","Diabetes", "No Doctor"});
+
+    }
+    void DisplayMenu()
+    {
+        cout<<"*******Hospital Management System*******"<<endl;
+        cout<<"1. View All Patient"<<endl;
+        cout<<"2. add new Patient"<<endl;
+        cout<<"3. Delete Patient"<<endl;
+        cout<<"4. Edit Patient"<<endl;
+        cout<<"5. Search Patient By ID"<<endl;
+        cout<<"6. Assign Doctor to Patient"<<endl;
+        cout<<"7. Exit"<<endl;
+        cout<<"Choose option: ";
+    }
+    void ViewPatients()
+    {
+        if(patients.empty())
+        {
+            cout<<"No Patients"<<endl;
+            return;
+        }
+        cout<<"Patients List: "<<endl;
+        for(int i=0; i<patients.size(); i++)
+        {
+            cout<<i+1<<" .ID: "<<patients[i].id
+                <<" ,Name: "<<patients[i].name
+                <<" ,age: "<<patients[i].age
+                <<" ,gender: "<<patients[i].gender
+                <<" ,illness: "<<patients[i].illness
+                <<" ,doctor: "<<patients[i].doctor
+                <<endl;
+        }
+    }
+    int AutoID()
+    {
+        if(patients.empty())
+        {
+            return 1;
+        }
+        else
+        {
+            return patients.back().id+1;
+        }
+    }
+    void AddPatient()
+    {
+        Patient p;
+        p.id=AutoID();
+        cout<<"ID: "<<p.id<<endl;
+        cout<<"Enter Patient Name: ";
+        cin.ignore();
+        getline(cin,p.name);
+        cout<<"Enter Patient Age: ";
+        cin>>p.age;
+        cout<<"Enter Patient gender: ";
+        cin.ignore();
+        getline(cin, p.gender);
+        cout << "Enter Patient Illness: ";
+        cin.ignore();
+        getline(cin, p.illness);
+        p.doctor = "No Doctor";
+
+        patients.push_back(p);
+        cout<<"patient Add Successfully"<<endl;
+    }
+    void DeletePatient()
+    {
+        ViewPatients();
+        if(patients.empty())
+        {
+            return;
+        }
+        cout<<"Enter the number of patient delete: "<<endl;
+        int choice;
+        cin>>choice;
+        if(choice<1 || choice>patients.size())
+        {
+            cout<<"invalid option"<<endl;
+            return;
+        }
+        patients.erase(patients.begin()+(choice-1));
+        cout<<"Patient Delete Successfully"<<endl;
+    }
+    void Editpatient()
+    {
+        ViewPatients();
+        if(patients.empty())
+        {
+            return;
+        }
+        cout<<"Enter ID of patient edit: "<<endl;
+        int choice;
+        cin>>choice;
+        if(choice<1 || choice>patients.size())
+        {
+            cout<<"invalid option"<<endl;
+            return;
+        }
+        int index=choice - 1;
+
+        cout << "Enter New Name: ";
+        cin.ignore();
+        getline(cin, patients[index].name);
+
+        cout << "Enter New Age: ";
+        cin >> patients[index].age;
+
+        cout << "Enter New Gender: ";
+        cin.ignore();
+        getline(cin, patients[index].gender);
+        cout << "Enter New Illness: ";
+        cin.ignore();
+        getline(cin, patients[index].illness);
+
+        cout<<"patient Edit Successfully"<<endl;
+    }
+    void SearchPatient()
+    {
+        cout<<"Enter Patient ID: "<<endl;
+        int id;
+        cin>>id;
+        for(int i=0; i<patients.size(); i++)
+        {
+            if(patients[i].id==id)
+            {
+                cout<<i+1<<" .ID: "<<patients[i].id
+                    <<" ,Name: "<<patients[i].name
+                    <<" ,age: "<<patients[i].age
+                    <<" ,gender: "<<patients[i].gender
+                    <<" ,illness: "<<patients[i].illness
+                    <<" ,doctor: "<<patients[i].doctor
+                    <<endl;
+                return;
+            }
+
+        }
+        cout << "Patient Not Found"<<endl;
+    }
+
+    void AssignDoctor()
+    {
+        ViewPatients();
+        if(patients.empty())
+        {
+            return;
+        }
+        cout<<"Enter Patient ID to assign  doctor : "<<endl;
+        int choice;
+        cin>>choice;
+        if(choice<1 || choice>patients.size())
+        {
+            cout<<"invalid option"<<endl;
+            return;
+        }
+        int index=choice-1;
+        cout<<"Enter name doctor: "<<endl;
+        cin.ignore();
+        getline(cin,patients[index].doctor);
+        cout<<"Doctor Add Successfully"<<endl;
+    }
+
+
+
+    void start()
+    {
+        int option;
+        do
+        {
+            DisplayMenu();
+            cin>>option;
+            if(option==1)
+            {
+                ViewPatients();
+            }
+            else if(option==2)
+            {
+                AddPatient();
+            }
+            else if(option==3)
+            {
+                DeletePatient();
+            }
+            else if(option==4)
+            {
+                Editpatient();
+            }
+            else if(option==5)
+            {
+                SearchPatient();
+            }
+            else if(option==6)
+            {
+                AssignDoctor();
+            }
+            else if(option==7)
+            {
+                cout<<"Exit"<<endl;
+                return;
+            }
+
+        }
+        while(option!=7);
+    }
+};
+
+int main()
+{
+    HospitalSystem h;
+    h.start();
+    return 0;
+}
